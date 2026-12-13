@@ -1,1 +1,238 @@
-test
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPMonitor</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #101820; color: #e8eef2; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.45; }
+header { background: #1c2b36; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #344653; }
+.logo { font-size: 24px; font-weight: bold; }
+.header-status { color: #9eabb5; font-size: 13px; }
+main { max-width: 1050px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 17px; font-weight: bold; color: #b8c7d1; margin: 24px 0 12px; text-transform: uppercase; }
+
+.card { background: #1c2b36; border: 1px solid #344653; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.network { text-align: center; padding: 22px; }
+.network.ok { border-color: #2ecc71; background: #172d25; }
+.network.partial { border-color: #f39c12; background: #2e2518; }
+.network.down { border-color: #e74c3c; background: #2f191c; }
+.network-title { color: #9eabb5; font-size: 14px; }
+.network-state { font-size: 28px; font-weight: bold; margin: 12px 0; }
+.network.ok .network-state { color: #2ecc71; }
+.network.partial .network-state { color: #f39c12; }
+.network.down .network-state { color: #e74c3c; }
+.network-info { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; color: #cfd8dc; font-size: 15px; }
+
+.objects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.object { background: #1c2b36; border: 1px solid #344653; border-radius: 12px; padding: 14px; }
+.object.on { border-color: #27ae60; }
+.object.off { border-color: #c0392b; background: #26191d; }
+.object-name { font-size: 17px; font-weight: bold; margin-bottom: 6px; }
+.object-state { font-size: 14px; color: #cfd8dc; }
+.object-meta { font-size: 13px; color: #90a4ae; margin-top: 6px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #687782; margin-right: 7px; }
+.object.on .dot { background: #2ecc71; }
+.object.off .dot { background: #e74c3c; }
+
+.tabs { display: flex; gap: 10px; margin-bottom: 14px; }
+.tab-btn { background: #263946; color: #cfd8dc; border: 1px solid #3c5464; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+.tab-btn.active { background: #168bb5; color: #fff; border-color: #168bb5; font-weight: bold; }
+
+.slot-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.slot { background: #2b1d22; border: 1px solid #e74c3c; color: #ff8a80; padding: 10px 14px; border-radius: 8px; font-weight: bold; font-size: 15px; }
+.slot-ok { background: #193026; border: 1px solid #2ecc71; color: #69f0ae; padding: 10px 14px; border-radius: 8px; font-size: 15px; }
+.gav-banner { background: #4a1c20; border: 1px solid #e74c3c; color: #ffcdd2; padding: 12px; border-radius: 8px; margin-bottom: 12px; font-weight: bold; }
+
+.sub-title { font-size: 15px; font-weight: bold; color: #81d4fa; margin: 18px 0 10px; text-transform: uppercase; }
+.day-summary { display: grid; grid-template-columns: 1fr; gap: 8px; background: #15212a; border: 1px solid #2c3e4c; border-radius: 10px; padding: 14px; font-size: 15px; }
+.w-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.w-tile { background: #15212a; border: 1px solid #2c3e4c; border-radius: 10px; padding: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+.w-tile-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #263846; padding-bottom: 6px; margin-bottom: 2px; }
+.w-tile-name { font-size: 17px; font-weight: bold; color: #fff; }
+.w-tile-time { font-size: 13px; color: #90a4ae; }
+.w-tile-temp { font-size: 18px; font-weight: bold; color: #4fc3f7; }
+
+.sub-box { background: #15212a; border: 1px solid #2c3e4c; border-radius: 10px; padding: 14px; font-size: 15px; }
+.sub-box p { margin-bottom: 6px; }
+.sub-box p:last-child { margin-bottom: 0; }
+.radio-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+.solar-row { margin-bottom: 12px; }
+.solar-row:last-child { margin-bottom: 0; }
+.solar-label { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 5px; }
+.bar-bg { background: #263946; height: 10px; border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; background: #f1c40f; }
+
+.alert-item { padding: 8px 0; border-bottom: 1px solid #293b47; font-size: 15px; }
+.alert-item:last-child { border-bottom: none; }
+footer { text-align: center; padding: 20px; color: #647580; font-size: 13px; }
+@media (min-width: 650px) {
+    .objects { grid-template-columns: repeat(4, 1fr); }
+    .w-grid { grid-template-columns: repeat(2, 1fr); }
+    .day-summary { grid-template-columns: repeat(2, 1fr); }
+    .radio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">TPMonitor</div>
+    <div class="header-status" id="conn-status">Онлайн</div>
+</header>
+<main>
+    <h2>Загальний стан мережі</h2>
+    <div class="card network" id="net-card">
+        <div class="network-title">ЕЛЕКТРОПОСТАЧАННЯ</div>
+        <div class="network-state" id="net-title">НЕМАЄ ДАНИХ</div>
+        <div class="network-info">
+            <div id="net-upd">Оновлено: —</div>
+        </div>
+    </div>
+
+    <h2>Об'єкти</h2>
+    <div class="objects" id="objects-grid"></div>
+
+    <h2>Графік відключень (Черга 2.2)</h2>
+    <div class="card">
+        <div id="gav-box"></div>
+        <div class="tabs">
+            <button class="tab-btn active" id="btn-today" onclick="switchTab('today')">Сьогодні</button>
+            <button class="tab-btn" id="btn-tomorrow" onclick="switchTab('tomorrow')">Завтра</button>
+        </div>
+        <div id="sched-date" style="font-size:14px; color:#90a4ae;"></div>
+        <div class="slot-list" id="sched-slots">Завантаження...</div>
+    </div>
+
+    <h2>Попередження</h2>
+    <div class="card" id="alerts-box">Очікування повідомлень.</div>
+
+    <h2>Погода, сонячний потенціал та радіопроходження</h2>
+    <div class="card">
+        <div class="tabs">
+            <button class="tab-btn active" id="w-btn-today" onclick="switchWeatherTab('today')">Сьогодні</button>
+            <button class="tab-btn" id="w-btn-tomorrow" onclick="switchWeatherTab('tomorrow')">Завтра</button>
+        </div>
+        <div id="weather-container">Завантаження прогнозу...</div>
+    </div>
+</main>
+<footer>TPMonitor • Полтавська обл.</footer>
+
+<script>
+let currentTab = 'today', currentWTab = 'today', cachedSchedule = null, cachedWeather = null;
+
+function switchTab(t) {
+    currentTab = t;
+    document.getElementById('btn-today').classList.toggle('active', t === 'today');
+    document.getElementById('btn-tomorrow').classList.toggle('active', t === 'tomorrow');
+    renderSchedule();
+}
+
+function switchWeatherTab(t) {
+    currentWTab = t;
+    document.getElementById('w-btn-today').classList.toggle('active', t === 'today');
+    document.getElementById('w-btn-tomorrow').classList.toggle('active', t === 'tomorrow');
+    renderWeather();
+}
+
+function shortTxt(t) {
+    if (!t) return '';
+    return t.replace("(у середньому ", "(").replace(" км/год", "").replace("пориви до ", "пориви ").replace(/\(\d+°\)/g, "");
+}
+
+function renderSchedule() {
+    if (!cachedSchedule) return;
+    document.getElementById('gav-box').innerHTML = cachedSchedule.gav ? `<div class="gav-banner">⚠️ ${cachedSchedule.gav}</div>` : '';
+    const list = cachedSchedule[currentTab] || [];
+    document.getElementById('sched-date').textContent = 'Дата: ' + (currentTab === 'today' ? cachedSchedule.today_date : cachedSchedule.tomorrow_date);
+    document.getElementById('sched-slots').innerHTML = list.length
+        ? list.map(s => `<div class="slot">⚡ ${s}</div>`).join('')
+        : `<div class="slot-ok">${currentTab === 'tomorrow' ? 'Графік на завтра ще не опубліковано' : 'Відключень за графіком немає'}</div>`;
+}
+
+function renderWeather() {
+    const box = document.getElementById('weather-container');
+    if (!cachedWeather || !cachedWeather[currentWTab]) {
+        box.textContent = 'Оновлення метеоданих...';
+        return;
+    }
+    const d = cachedWeather[currentWTab], st = d.stats;
+    const solarMap = {};
+    (d.solar || []).forEach(s => { solarMap[s.name] = s; });
+    const daySolar = solarMap["За світловий день"];
+
+    const periods = d.periods.map(p => {
+        const sp = solarMap[p.name];
+        const solarHtml = sp ? `
+            <div style="margin-top:6px; padding-top:6px; border-top:1px solid #263846;">
+                <div style="display:flex; justify-content:space-between; font-size:13px; color:#f1c40f; margin-bottom:4px;">
+                    <span>☀️ Сонце</span><b>${sp.text}</b>
+                </div>
+                <div class="bar-bg" style="height:6px;"><div class="bar-fill" style="width:${sp.pct}%"></div></div>
+            </div>` : "";
+        return `
+        <div class="w-tile">
+            <div class="w-tile-head"><span class="w-tile-name">${p.icon} ${p.name}</span><span class="w-tile-time">${p.time_span}</span></div>
+            <div class="w-tile-temp">${p.temp}</div>
+            <div class="w-clean">${shortTxt(p.cloud)}</div>
+            <div class="w-clean">🌧 ${p.precip.replace("ймовірн. ", "")}</div>
+            <div class="w-clean">💨 ${shortTxt(p.wind)} км/г</div>
+            ${solarHtml}
+        </div>`;
+    }).join('');
+
+    const fmtR = arr => (arr || []).map(l => {
+        const cls = l.includes("сприятливе") || l.includes("норми") || l.includes("далеке") || l.includes("рефракція") ? "badge-ok" : "badge-warn";
+        return `<p class="${cls}">${l}</p>`;
+    }).join('') || '<p>Немає даних</p>';
+
+    box.innerHTML = `
+        <div class="day-summary">
+            <div>🌡 <b>${st.temp}</b> <span style="color:#90a4ae">(відчув. ${st.feels})</span></div>
+            <div>🌧 Опади: <b>${st.precip_sum}</b> (${st.precip_prob})</div>
+            <div>💧 Волог. <b>${st.humidity}</b> • Тиск <b>${st.pressure}</b></div>
+            <div>🌅 <b>${st.sunrise}</b> • 🌇 <b>${st.sunset}</b> ${daySolar ? `• ☀️ <b style="color:#f1c40f">${daySolar.text}</b>` : ""}</div>
+        </div>
+        <div class="sub-title">Прогноз за періодами (${d.date})</div>
+        <div class="w-grid">${periods}</div>
+        <div class="sub-title">📡 Радіопроходження</div>
+        <div class="radio-grid">
+            <div class="sub-box"><p style="color:#90a4ae;font-size:13px;">КХ (іоносфера)</p>${fmtR(d.radio.kh)}</div>
+            <div class="sub-box"><p style="color:#90a4ae;font-size:13px;">УКХ (тропосфера)</p>${fmtR(d.radio.ukh)}</div>
+        </div>`;
+}
+
+async function fetchStatus() {
+    try {
+        const res = await fetch('status.json?t=' + Date.now());
+        const data = await res.json();
+        const nc = document.getElementById('net-card');
+        nc.className = 'card network ' + (data.network.code || '');
+        document.getElementById('net-title').textContent = data.network.title;
+        document.getElementById('net-upd').textContent = 'Оновлено: ' + data.network.updated;
+
+        const order = ['greenhouse1','greenhouse2','greenhouse3','greenhouse4','kontora','water','ktp66','ktp651'];
+        document.getElementById('objects-grid').innerHTML = order.map(k => {
+            const o = data.objects[k], cls = o.online === true ? 'on' : (o.online === false ? 'off' : '');
+            const meta = [o.meta, o.updated ? `оновлено ${o.updated}` : ''].filter(Boolean).join(' • ');
+            return `<div class="object ${cls}"><div class="object-name">${o.name}</div><div class="object-state"><span class="dot"></span>${o.text}</div>${meta ? `<div class="object-meta">${meta}</div>` : ''}</div>`;
+        }).join('');
+
+        if (data.alerts && data.alerts.length) {
+            document.getElementById('alerts-box').innerHTML = data.alerts.map(a => `<div class="alert-item"><b>[${a.time}]</b> ${a.text}</div>`).join('');
+        }
+        if (data.weather) { cachedWeather = data.weather; renderWeather(); }
+        cachedSchedule = data.schedule;
+        renderSchedule();
+        document.getElementById('conn-status').textContent = 'Онлайн • ' + new Date().toLocaleTimeString('uk-UA');
+    } catch (e) {
+        document.getElementById('conn-status').textContent = 'Немає зв\'язку';
+    }
+}
+
+fetchStatus();
+setInterval(fetchStatus, 5000);
+</script>
+</body>
+</html>
