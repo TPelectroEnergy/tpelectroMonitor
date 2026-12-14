@@ -167,6 +167,66 @@ function fmtDate(iso) {
 }
 function renderSchedule() {
     if (!cachedSchedule) return;
+    const updAt = cachedSchedule[currentTab + '_updated'] || '';
+    let topHtml = cachedSchedule.gav ? `<div class="gav-banner">⚠️ ${cachedSchedule.gav}</div>` : '';
+    if (cachedSchedule.urgent_alert && currentTab === 'today') {
+        topHtml += `<div class="gav-banner">⏰ ${cachedSchedule.urgent_alert.text}</div>`;
+    }
+    document.getElementById('gav-box').innerHTML = topHtml;
+
+    const dateFormatted = fmtDate(currentTab === 'today' ? cachedSchedule.today_date : cachedSchedule.tomorrow_date);
+    document.getElementById('sched-date').innerHTML = `Дата: <b>${dateFormatted}</b>` + (updAt ? ` • <span style="color:#ffe082;">оновлено о ${updAt}</span>` : '');
+
+    const items = cachedSchedule[currentTab + '_items'] || (cachedSchedule[currentTab] || []).map(s => ({cur: s, old: null, changed: false}));
+    let totalMins = 0;
+
+    const htmlSlots = items.map(item => {
+        if (item.cur) {
+            const mins = calcMins(item.cur);
+            totalMins += mins;
+            const icon = item.changed ? '🟡' : '⚡';
+            const cls = item.changed ? 'slot slot-changed' : 'slot';
+            const oldLine = item.old ? `<div style="font-size:12px; color:#b0bec5; text-decoration:line-through; font-weight:normal; margin-top:3px;">${item.old}</div>` : '';
+            return `<div class="${cls}"><div>${icon} ${item.cur} <span style="font-weight:normal;opacity:0.9;">(${fmtDur(mins)})</span></div>${oldLine}</div>`;
+        } else if (item.old) {
+            return `<div class="slot-removed">🟡 ${item.old} (${fmtDur(calcMins(item.old))})</div>`;
+        }
+        return '';
+    }).join('');
+
+    const container = document.getElementById('sched-slots');
+    if (!items.length) {
+        container.innerHTML = `<div class="slot-ok">${currentTab === 'tomorrow' ? 'Графік на завтра ще не опубліковано' : 'Відключень за графіком немає'}</div>`;
+    } else {
+        container.innerHTML = htmlSlots + (totalMins ? `<div style="width:100%" class="sched-total">⏱ Загальна тривалість відключень: <b>${fmtDur(totalMins)}</b></div>` : '');
+    }
+}
+
+function shortTxt(t) {
+    if (!t) return '';
+    return t.replace("(у середньому ", "(").replace(" км/год", "").replace("пориви до ", "пориви ").replace(/\(\d+°\)/g, "");
+}
+
+function calcMins(slot) {
+    const m = slot.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    if (!m) return 0;
+    let s = parseInt(m[1])*60 + parseInt(m[2]);
+    let e = parseInt(m[3])*60 + parseInt(m[4]);
+    if (e <= s) e += 1440;
+    return e - s;
+}
+function fmtDur(mins) {
+    if (!mins) return '';
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return m ? `${h} год ${m} хв` : `${h} год`;
+}
+function fmtDate(iso) {
+    if (!iso) return "";
+    const p = iso.split("-");
+    return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+}
+function renderSchedule() {
+    if (!cachedSchedule) return;
     const diff = cachedSchedule[currentTab + '_diff'] || {};
     let topHtml = cachedSchedule.gav ? `<div class="gav-banner">⚠️ ${cachedSchedule.gav}</div>` : '';
     if (cachedSchedule.urgent_alert && currentTab === 'today') {
