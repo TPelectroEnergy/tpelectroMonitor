@@ -160,6 +160,11 @@ function fmtDur(mins) {
     const h = Math.floor(mins / 60), m = mins % 60;
     return m ? `${h} год ${m} хв` : `${h} год`;
 }
+function fmtDate(iso) {
+    if (!iso) return "";
+    const p = iso.split("-");
+    return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+}
 function renderSchedule() {
     if (!cachedSchedule) return;
     const diff = cachedSchedule[currentTab + '_diff'] || {};
@@ -172,7 +177,7 @@ function renderSchedule() {
     const list = cachedSchedule[currentTab] || [];
     const added = diff.added || [];
     const removed = diff.removed || [];
-    document.getElementById('sched-date').textContent = 'Дата: ' + (currentTab === 'today' ? cachedSchedule.today_date : cachedSchedule.tomorrow_date);
+    document.getElementById('sched-date').textContent = 'Дата: ' + (fmtDate(currentTab === 'today' ? cachedSchedule.today_date : cachedSchedule.tomorrow_date));
 
     let totalMins = 0;
     const activeHtml = list.map(s => {
