@@ -169,6 +169,9 @@ function renderSchedule() {
     if (!cachedSchedule) return;
     const diff = cachedSchedule[currentTab + '_diff'] || {};
     let topHtml = cachedSchedule.gav ? `<div class="gav-banner">⚠️ ${cachedSchedule.gav}</div>` : '';
+    if (cachedSchedule.urgent_alert && currentTab === 'today') {
+        topHtml += `<div class="gav-banner">⏰ ${cachedSchedule.urgent_alert.text}</div>`;
+    }
     if (diff.updated_at) {
         topHtml += `<div class="diff-banner">🔄 <b>Графік змінено о ${diff.updated_at}</b></div>`;
     }
