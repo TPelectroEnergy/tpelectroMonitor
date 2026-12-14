@@ -86,6 +86,29 @@ footer { text-align: center; padding: 20px; color: #647580; font-size: 13px; }
 .diff-banner { background: #2e2518; border: 1px solid #f39c12; color: #ffe082; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
 .sched-total { margin-top: 12px; font-size: 14px; color: #b0bec5; }
 
+
+.object { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.object:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+.object-name::after { content: "📊"; float: right; font-size: 14px; opacity: 0.65; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(6,12,18,0.85); z-index: 1000; padding: 14px; overflow-y: auto; align-items: flex-start; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal-box { background: #16222c; border: 1px solid #344653; border-radius: 16px; width: 100%; max-width: 640px; padding: 18px; margin-top: 20px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2b3c48; padding-bottom: 10px; margin-bottom: 14px; }
+.modal-title { font-size: 19px; font-weight: bold; }
+.modal-close { background: #263946; border: 1px solid #3c5464; color: #fff; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.stat-card { background: #1c2b36; border: 1px solid #2d3e4b; border-radius: 10px; padding: 10px; text-align: center; }
+.stat-lbl { font-size: 12px; color: #90a4ae; margin-bottom: 3px; }
+.stat-val { font-size: 16px; font-weight: bold; }
+.tl-wrap, .chart-box { background: #1c2b36; border: 1px solid #2d3e4b; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+.tl-title, .chart-head { font-size: 13px; color: #cfd8dc; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.tl-bar { display: grid; grid-template-columns: repeat(48, 1fr); gap: 2px; height: 28px; }
+.tl-slot { border-radius: 3px; background: #344653; }
+.tl-slot.s1 { background: #2ecc71; } .tl-slot.s2 { background: #f39c12; } .tl-slot.s0 { background: #e74c3c; }
+.tl-ticks { display: flex; justify-content: space-between; font-size: 11px; color: #90a4ae; margin-top: 5px; }
+.tl-hover { font-size: 12px; color: #81d4fa; min-height: 18px; margin-top: 4px; }
+.ev-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.ev-item { background: #1c2b36; padding: 7px 10px; border-radius: 8px; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
@@ -281,7 +304,7 @@ async function fetchStatus() {
                 const gTxt = o.gen === true ? 'Генератор: працює' : (o.gen === false ? 'Генератор: вимкнено' : 'Генератор: немає даних');
                 subHtml = `<div class="sub-states"><div class="sub-row"><span class="dot ${kCls}"></span>${kTxt}</div><div class="sub-row"><span class="dot ${gCls}"></span>${gTxt}</div></div>`;
             }
-            return `<div class="object ${cls}"><div class="object-name">${o.name}</div><div class="object-state"><span class="dot"></span>${o.text}</div>${subHtml}${meta ? `<div class="object-meta">${meta}</div>` : ''}</div>`;
+            return `<div class="object ${cls}" onclick="openHistory('${k}')"><div class="object-name">${o.name}</div><div class="object-state"><span class="dot"></span>${o.text}</div>${subHtml}${meta ? `<div class="object-meta">${meta}</div>` : ''}</div>`;
         }).join('');
 
         if (data.alerts && data.alerts.length) {
@@ -298,6 +321,75 @@ async function fetchStatus() {
 
 fetchStatus();
 setInterval(fetchStatus, 10000);
+</script>
+
+<div id="hist-modal" class="modal-overlay" onclick="if(event.target===this)closeHistory()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="m-title">Історія</div>
+      <button class="modal-close" onclick="closeHistory()">✕ Закрити</button>
+    </div>
+    <div id="m-body">Завантаження...</div>
+  </div>
+</div>
+<script>
+function closeHistory() { document.getElementById('hist-modal').classList.remove('open'); }
+function fmtDur(m) { const h = Math.floor(m / 60), r = m % 60; return (h > 0 ? h + ' год ' : '') + r + ' хв'; }
+function buildSvgChart(pts, key, col, unit) {
+  const v = pts.filter(p => p[key] !== undefined && p[key] !== null);
+  if (v.length < 2) return '';
+  const vals = v.map(p => p[key]);
+  let minV = Math.min(...vals), maxV = Math.max(...vals);
+  if (minV === maxV) { minV -= 0.1; maxV += 0.1; }
+  const tMin = v[0].t, tMax = v[v.length - 1].t, span = Math.max(1, tMax - tMin);
+  const c = v.map(p => `${(8 + ((p.t - tMin) / span) * 544).toFixed(1)},${(87 - ((p[key] - minV) / (maxV - minV)) * 79).toFixed(1)}`).join(' ');
+  const lbl = key === 'v' ? '🔋 Напруга АКБ' : '🌡 Температура';
+  return `<div class="chart-box"><div class="chart-head"><span>${lbl}</span><span>Мін: <b>${Math.min(...vals)}${unit}</b> • Макс: <b>${Math.max(...vals)}${unit}</b></span></div><svg viewBox="0 0 560 95" style="width:100%;height:95px;display:block;"><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${c}" /></svg></div>`;
+}
+
+async function openHistory(objKey) {
+  const modal = document.getElementById('hist-modal'), body = document.getElementById('m-body');
+  modal.classList.add('open');
+  body.innerHTML = '<div style="text-align:center;padding:20px;color:#90a4ae;">Завантаження за 24 години...</div>';
+  try {
+    const [sRes, hRes] = await Promise.all([
+      fetch('status.json?t=' + Date.now(), {cache: 'no-store'}),
+      fetch('history.json?t=' + Date.now(), {cache: 'no-store'})
+    ]);
+    const sData = await sRes.json();
+    const objInfo = sData.objects[objKey] || {name: objKey};
+    document.getElementById('m-title').textContent = '📊 ' + objInfo.name + ' • 24 години';
+    if (!hRes.ok) { body.innerHTML = '<div style="padding:16px;">Історія ще формується, спробуйте за 2 хв.</div>'; return; }
+    const hData = await hRes.json();
+    const oHist = (hData.objects && hData.objects[objKey]) || {timeline: [], telemetry: [], events: []};
+    const nowSec = Math.floor(Date.now() / 1000), slotSec = 1800;
+    const endSlot = Math.floor(nowSec / slotSec) * slotSec + slotSec, startSlot = endSlot - 48 * slotSec;
+    const tl = [...(oHist.timeline || [])].sort((a, b) => a.t - b.t);
+    let curS = tl.length ? tl[0].s : (objInfo.online === true ? 1 : (objInfo.online === 'gen' ? 2 : (objInfo.online === false ? 0 : -1)));
+    let idx = 0;
+    while (idx < tl.length && tl[idx].t <= startSlot) { curS = tl[idx].s; idx++; }
+    let minOn = 0, minOff = 0, minGen = 0, slots = '', ticks = '';
+    for (let i = 0; i < 48; i++) {
+      const s1 = startSlot + i * slotSec, s2 = s1 + slotSec, mid = s1 + 900;
+      while (idx < tl.length && tl[idx].t <= mid) { curS = tl[idx].s; idx++; }
+      const act = s1 > nowSec ? -1 : curS;
+      if (act === 1) minOn += 30; else if (act === 0) minOff += 30; else if (act === 2) minGen += 30;
+      const l1 = new Date(s1 * 1000).toLocaleTimeString('uk-UA', {hour: '2-digit', minute: '2-digit'});
+      const l2 = new Date(s2 * 1000).toLocaleTimeString('uk-UA', {hour: '2-digit', minute: '2-digit'});
+      const stT = act === 1 ? '🟢 Мережа активна' : (act === 2 ? '🟡 Генератор' : (act === 0 ? '🔴 Без світла' : '⚪ Немає даних'));
+      const tip = `${l1}–${l2}: ${stT}`;
+      slots += `<div class="tl-slot s${act}" onclick="document.getElementById('tl-hover').textContent='${tip}'" onmouseenter="document.getElementById('tl-hover').textContent='${tip}'"></div>`;
+      if (i % 8 === 0) ticks += `<span>${l1}</span>`;
+    }
+    const stats = `<div class="stat-row"><div class="stat-card"><div class="stat-lbl">🟢 Зі світлом</div><div class="stat-val" style="color:#2ecc71;">${fmtDur(minOn)}</div></div><div class="stat-card"><div class="stat-lbl">🔴 Без світла</div><div class="stat-val" style="color:#e74c3c;">${fmtDur(minOff)}</div></div>${(objKey === 'kontora' || minGen > 0) ? `<div class="stat-card"><div class="stat-lbl">🟡 Генератор</div><div class="stat-val" style="color:#f39c12;">${fmtDur(minGen)}</div></div>` : ''}</div>`;
+    const tlB = `<div class="tl-wrap"><div class="tl-title"><span>По 30 хв (24 год)</span><span style="color:#90a4ae;">натисніть на блок</span></div><div class="tl-bar">${slots}</div><div class="tl-ticks">${ticks}</div><div class="tl-hover" id="tl-hover">Оберіть інтервал</div></div>`;
+    const bCh = buildSvgChart(oHist.telemetry || [], 'v', '#38bdf8', ' В'), tCh = buildSvgChart(oHist.telemetry || [], 'temp', '#fb923c', ' °C');
+    const evs = oHist.events || [];
+    const evH = evs.length ? `<div style="font-size:13px;color:#cfd8dc;margin-bottom:6px;">Останні події:</div><div class="ev-list">${evs.map(e => `<div class="ev-item"><span>${e.s === 1 ? '🟢' : (e.s === 2 ? '🟡' : '🔴')} ${e.txt}</span><span style="color:#90a4ae;">${e.time}</span></div>`).join('')}</div>` : '';
+    body.innerHTML = stats + tlB + bCh + tCh + evH;
+  } catch (e) { body.innerHTML = 'Помилка завантаження історії.'; }
+}
+
 </script>
 </body>
 </html>
