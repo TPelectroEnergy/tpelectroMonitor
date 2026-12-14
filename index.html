@@ -262,7 +262,7 @@ function renderWeather() {
 
 async function fetchStatus() {
     try {
-        const res = await fetch('/api/status');
+        const res = await fetch('status.json?t=' + Date.now());
         const data = await res.json();
         const nc = document.getElementById('net-card');
         nc.className = 'card network ' + (data.network.code || '');
@@ -271,9 +271,17 @@ async function fetchStatus() {
 
         const order = ['greenhouse1','greenhouse2','greenhouse3','greenhouse4','kontora','water','ktp66','ktp651'];
         document.getElementById('objects-grid').innerHTML = order.map(k => {
-            const o = data.objects[k], cls = o.online === true ? 'on' : (o.online === false ? 'off' : '');
+            const o = data.objects[k], cls = o.online === true ? 'on' : (o.online === 'gen' ? 'gen' : (o.online === false ? 'off' : ''));
             const meta = [o.meta, o.updated ? `оновлено ${o.updated}` : ''].filter(Boolean).join(' • ');
-            return `<div class="object ${cls}"><div class="object-name">${o.name}</div><div class="object-state"><span class="dot"></span>${o.text}</div>${meta ? `<div class="object-meta">${meta}</div>` : ''}</div>`;
+            let subHtml = '';
+            if (k === 'kontora' && (o.ktp74 !== null || o.gen !== null)) {
+                const kCls = o.ktp74 === true ? 'on' : (o.ktp74 === false ? 'off' : '');
+                const kTxt = o.ktp74 === true ? 'КТП-74: мережа активна' : (o.ktp74 === false ? 'КТП-74: мережа відсутня' : 'КТП-74: немає даних');
+                const gCls = o.gen === true ? 'on' : (o.gen === false ? 'off' : '');
+                const gTxt = o.gen === true ? 'Генератор: працює' : (o.gen === false ? 'Генератор: вимкнено' : 'Генератор: немає даних');
+                subHtml = `<div class="sub-states"><div class="sub-row"><span class="dot ${kCls}"></span>${kTxt}</div><div class="sub-row"><span class="dot ${gCls}"></span>${gTxt}</div></div>`;
+            }
+            return `<div class="object ${cls}"><div class="object-name">${o.name}</div><div class="object-state"><span class="dot"></span>${o.text}</div>${subHtml}${meta ? `<div class="object-meta">${meta}</div>` : ''}</div>`;
         }).join('');
 
         if (data.alerts && data.alerts.length) {
