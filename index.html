@@ -27,7 +27,7 @@ h2 { font-size: 17px; font-weight: bold; color: #b8c7d1; margin: 24px 0 12px; te
 
 .objects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .object { background: #1c2b36; border: 1px solid #344653; border-radius: 12px; padding: 14px; }
-.object.on { border-color: #27ae60; }
+.object.on { border-color: #2ecc71; background: #172d25; }
 .object.off { border-color: #c0392b; background: #26191d; }
 .object-name { font-size: 17px; font-weight: bold; margin-bottom: 6px; }
 .object-state { font-size: 14px; color: #cfd8dc; }
@@ -74,6 +74,12 @@ footer { text-align: center; padding: 20px; color: #647580; font-size: 13px; }
     .day-summary { grid-template-columns: repeat(2, 1fr); }
     .radio-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+.slot-changed { border-color: #f39c12 !important; background: #2e2518 !important; color: #ffe082 !important; }
+.slot-removed { background: #1b242c; border: 1px dashed #607d8b; color: #90a4ae; padding: 8px 12px; border-radius: 8px; font-size: 14px; text-decoration: line-through; }
+.diff-banner { background: #2e2518; border: 1px solid #f39c12; color: #ffe082; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+.sched-total { margin-top: 12px; font-size: 14px; color: #b0bec5; }
+
 </style>
 </head>
 <body>
@@ -141,14 +147,51 @@ function shortTxt(t) {
     return t.replace("(у середньому ", "(").replace(" км/год", "").replace("пориви до ", "пориви ").replace(/\(\d+°\)/g, "");
 }
 
+function calcMins(slot) {
+    const m = slot.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    if (!m) return 0;
+    let s = parseInt(m[1])*60 + parseInt(m[2]);
+    let e = parseInt(m[3])*60 + parseInt(m[4]);
+    if (e <= s) e += 1440;
+    return e - s;
+}
+function fmtDur(mins) {
+    if (!mins) return '';
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return m ? `${h} год ${m} хв` : `${h} год`;
+}
 function renderSchedule() {
     if (!cachedSchedule) return;
-    document.getElementById('gav-box').innerHTML = cachedSchedule.gav ? `<div class="gav-banner">⚠️ ${cachedSchedule.gav}</div>` : '';
+    const diff = cachedSchedule[currentTab + '_diff'] || {};
+    let topHtml = cachedSchedule.gav ? `<div class="gav-banner">⚠️ ${cachedSchedule.gav}</div>` : '';
+    if (diff.updated_at) {
+        topHtml += `<div class="diff-banner">🔄 <b>Графік змінено о ${diff.updated_at}</b></div>`;
+    }
+    document.getElementById('gav-box').innerHTML = topHtml;
+
     const list = cachedSchedule[currentTab] || [];
+    const added = diff.added || [];
+    const removed = diff.removed || [];
     document.getElementById('sched-date').textContent = 'Дата: ' + (currentTab === 'today' ? cachedSchedule.today_date : cachedSchedule.tomorrow_date);
-    document.getElementById('sched-slots').innerHTML = list.length
-        ? list.map(s => `<div class="slot">⚡ ${s}</div>`).join('')
-        : `<div class="slot-ok">${currentTab === 'tomorrow' ? 'Графік на завтра ще не опубліковано' : 'Відключень за графіком немає'}</div>`;
+
+    let totalMins = 0;
+    const activeHtml = list.map(s => {
+        const mins = calcMins(s);
+        totalMins += mins;
+        const isNew = added.includes(s);
+        const cls = isNew ? 'slot slot-changed' : 'slot';
+        const tag = isNew ? ' • <b>нове</b>' : '';
+        return `<div class="${cls}">⚡ ${s} <span style="font-weight:normal;opacity:0.9;">(${fmtDur(mins)}${tag})</span></div>`;
+    }).join('');
+
+    const remHtml = removed.map(s => `<div class="slot-removed">Скасовано: ${s} (${fmtDur(calcMins(s))})</div>`).join('');
+
+    const container = document.getElementById('sched-slots');
+    if (!list.length && !removed.length) {
+        container.innerHTML = `<div class="slot-ok">${currentTab === 'tomorrow' ? 'Графік на завтра ще не опубліковано' : 'Відключень за графіком немає'}</div>`;
+    } else {
+        container.innerHTML = activeHtml + remHtml + (totalMins ? `<div style="width:100%" class="sched-total">⏱ Загальна тривалість відключень: <b>${fmtDur(totalMins)}</b></div>` : '');
+    }
 }
 
 function renderWeather() {
