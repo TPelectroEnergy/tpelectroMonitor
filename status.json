@@ -253,7 +253,7 @@
     "today_date": "2026-12-17",
     "tomorrow_date": "2026-12-18",
     "today": [
-      "00:00-02:30",
+      "00:00-01:30",
       "06:30-10:00",
       "12:30-16:00",
       "18:30-21:30"
@@ -262,9 +262,9 @@
     "gav": "",
     "today_items": [
       {
-        "cur": "00:00-02:30",
-        "old": null,
-        "changed": false
+        "cur": "00:00-01:30",
+        "old": "00:00-02:30",
+        "changed": true
       },
       {
         "cur": "06:30-10:00",
@@ -283,7 +283,7 @@
       }
     ],
     "tomorrow_items": [],
-    "today_updated": "00:00",
+    "today_updated": "00:43",
     "tomorrow_updated": "",
     "urgent_alert": null
   }
