@@ -269,18 +269,18 @@
       },
       {
         "cur": "11:30-15:30",
-        "old": "11:30-15:00",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "17:30-18:00",
-        "old": "17:30-20:30",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "20:00-20:30",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "23:30-24:00",
