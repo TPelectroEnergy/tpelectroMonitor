@@ -291,22 +291,22 @@
       {
         "cur": "00:00-01:30",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "06:30-10:00",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "12:30-16:00",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "18:30-21:30",
         "old": null,
-        "changed": true
+        "changed": false
       }
     ],
     "today_updated": "17:50",
