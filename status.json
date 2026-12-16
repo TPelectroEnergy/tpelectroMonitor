@@ -290,8 +290,8 @@
     "tomorrow_items": [
       {
         "cur": "00:00-02:30",
-        "old": "00:00-01:30",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "06:30-10:00",
