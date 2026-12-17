@@ -273,13 +273,13 @@
       },
       {
         "cur": "12:30-16:00",
-        "old": "12:30-16:30",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "18:30-22:00",
-        "old": "18:30-22:30",
-        "changed": true
+        "old": null,
+        "changed": false
       }
     ],
     "tomorrow_items": [],
