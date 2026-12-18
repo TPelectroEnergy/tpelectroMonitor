@@ -250,43 +250,16 @@
     }
   },
   "schedule": {
-    "today_date": "2026-12-18",
-    "tomorrow_date": "2026-12-19",
+    "today_date": "2026-12-19",
+    "tomorrow_date": "2026-12-20",
     "today": [
-      "00:30-03:30",
-      "07:30-11:00",
-      "13:30-16:30",
-      "19:30-21:00"
-    ],
-    "tomorrow": [
       "08:30-12:00",
       "14:30-18:00",
       "20:30-23:30"
     ],
+    "tomorrow": [],
     "gav": "",
     "today_items": [
-      {
-        "cur": "00:30-03:30",
-        "old": null,
-        "changed": false
-      },
-      {
-        "cur": "07:30-11:00",
-        "old": null,
-        "changed": false
-      },
-      {
-        "cur": "13:30-16:30",
-        "old": null,
-        "changed": false
-      },
-      {
-        "cur": "19:30-21:00",
-        "old": null,
-        "changed": false
-      }
-    ],
-    "tomorrow_items": [
       {
         "cur": "08:30-12:00",
         "old": null,
@@ -303,8 +276,9 @@
         "changed": false
       }
     ],
-    "today_updated": "23:17",
-    "tomorrow_updated": "23:18",
+    "tomorrow_items": [],
+    "today_updated": "00:00",
+    "tomorrow_updated": "",
     "urgent_alert": null
   }
 }
