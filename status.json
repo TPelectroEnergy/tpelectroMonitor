@@ -259,7 +259,6 @@
       "19:30-21:00"
     ],
     "tomorrow": [
-      "01:30-04:30",
       "08:30-12:00",
       "14:30-18:00",
       "20:30-23:30"
@@ -269,7 +268,7 @@
       {
         "cur": "00:30-03:30",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "07:30-11:00",
@@ -278,21 +277,16 @@
       },
       {
         "cur": "13:30-16:30",
-        "old": "13:30-17:00",
-        "changed": true
-      },
-      {
-        "cur": "19:30-21:00",
-        "old": "19:30-22:30",
-        "changed": true
-      }
-    ],
-    "tomorrow_items": [
-      {
-        "cur": "01:30-04:30",
         "old": null,
         "changed": false
       },
+      {
+        "cur": "19:30-21:00",
+        "old": null,
+        "changed": false
+      }
+    ],
+    "tomorrow_items": [
       {
         "cur": "08:30-12:00",
         "old": null,
@@ -307,10 +301,15 @@
         "cur": "20:30-23:30",
         "old": null,
         "changed": false
+      },
+      {
+        "cur": null,
+        "old": "01:30-04:30",
+        "changed": true
       }
     ],
     "today_updated": "23:17",
-    "tomorrow_updated": "20:21",
+    "tomorrow_updated": "23:18",
     "urgent_alert": null
   }
 }
