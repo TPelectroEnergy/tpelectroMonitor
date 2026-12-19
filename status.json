@@ -269,12 +269,12 @@
       {
         "cur": "11:00-12:00",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "14:30-18:00",
-        "old": "14:30-15:30",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "20:30-23:30",
