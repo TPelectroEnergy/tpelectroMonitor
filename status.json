@@ -257,7 +257,12 @@
       "11:00-12:00",
       "14:30-15:30"
     ],
-    "tomorrow": [],
+    "tomorrow": [
+      "03:30-05:00",
+      "10:00-12:30",
+      "15:30-18:30",
+      "21:30-23:30"
+    ],
     "gav": "",
     "today_items": [
       {
@@ -276,9 +281,30 @@
         "changed": false
       }
     ],
-    "tomorrow_items": [],
+    "tomorrow_items": [
+      {
+        "cur": "03:30-05:00",
+        "old": null,
+        "changed": true
+      },
+      {
+        "cur": "10:00-12:30",
+        "old": null,
+        "changed": true
+      },
+      {
+        "cur": "15:30-18:30",
+        "old": null,
+        "changed": true
+      },
+      {
+        "cur": "21:30-23:30",
+        "old": null,
+        "changed": true
+      }
+    ],
     "today_updated": "17:52",
-    "tomorrow_updated": "",
+    "tomorrow_updated": "19:20",
     "urgent_alert": null
   }
 }
