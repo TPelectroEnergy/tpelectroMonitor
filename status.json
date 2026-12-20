@@ -260,8 +260,8 @@
     "today_items": [
       {
         "cur": "21:30-22:30",
-        "old": "21:30-23:30",
-        "changed": true
+        "old": null,
+        "changed": false
       }
     ],
     "tomorrow_items": [],
