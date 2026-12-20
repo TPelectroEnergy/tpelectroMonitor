@@ -261,8 +261,8 @@
     "today_items": [
       {
         "cur": "17:00-18:30",
-        "old": "16:00-18:30",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "21:30-23:30",
