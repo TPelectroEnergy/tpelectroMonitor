@@ -260,13 +260,7 @@
       "22:30-24:00"
     ],
     "gav": "",
-    "today_items": [
-      {
-        "cur": null,
-        "old": "21:30-22:30",
-        "changed": true
-      }
-    ],
+    "today_items": [],
     "tomorrow_items": [
       {
         "cur": "04:30-07:00",
