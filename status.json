@@ -267,8 +267,8 @@
       },
       {
         "cur": "16:30-18:30",
-        "old": "16:30-20:00",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "22:30-24:00",
