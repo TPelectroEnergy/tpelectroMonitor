@@ -255,7 +255,7 @@
     "today": [
       "10:30-12:30",
       "16:30-18:30",
-      "22:30-24:00"
+      "22:30-23:30"
     ],
     "tomorrow": [],
     "gav": "",
@@ -271,13 +271,13 @@
         "changed": false
       },
       {
-        "cur": "22:30-24:00",
-        "old": null,
-        "changed": false
+        "cur": "22:30-23:30",
+        "old": "22:30-24:00",
+        "changed": true
       }
     ],
     "tomorrow_items": [],
-    "today_updated": "16:51",
+    "today_updated": "18:51",
     "tomorrow_updated": "",
     "urgent_alert": null
   }
