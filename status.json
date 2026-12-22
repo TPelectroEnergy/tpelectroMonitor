@@ -283,10 +283,11 @@
     "urgent_alert": null
   },
   "alert": {
-    "active": false,
-    "type": null,
-    "event_time": null,
+    "active": true,
+    "type": "grid_on",
+    "event_time": "19:00",
+    "event_at": "2026-12-22T19:00",
     "minutes_before": 15,
-    "event_id": null
+    "event_id": "on|2026-12-22T19:00"
   }
 }
