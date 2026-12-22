@@ -60,9 +60,9 @@
     }
   },
   "network": {
-    "known": false,
-    "online": null,
-    "updated_at": null,
+    "known": true,
+    "online": true,
+    "updated_at": "2026-12-22T14:57:02+02:00",
     "source": "TPMonitor Signal"
   },
   "alerts": [
