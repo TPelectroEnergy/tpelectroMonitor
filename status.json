@@ -60,9 +60,10 @@
     }
   },
   "network": {
-    "code": "down",
-    "title": "ПОВНЕ ЗНЕСТРУМЛЕННЯ",
-    "updated": "21:30:58"
+    "known": false,
+    "online": null,
+    "updated_at": null,
+    "source": "TPMonitor Signal"
   },
   "alerts": [
     {
@@ -280,5 +281,12 @@
     "today_updated": "12:08",
     "tomorrow_updated": "",
     "urgent_alert": null
+  },
+  "alert": {
+    "active": false,
+    "type": null,
+    "event_time": null,
+    "minutes_before": 15,
+    "event_id": null
   }
 }
