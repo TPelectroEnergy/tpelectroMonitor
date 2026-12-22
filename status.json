@@ -285,17 +285,17 @@
       {
         "cur": "07:00-08:00",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "12:30-15:00",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "18:30-20:00",
         "old": null,
-        "changed": true
+        "changed": false
       }
     ],
     "today_updated": "15:48",
