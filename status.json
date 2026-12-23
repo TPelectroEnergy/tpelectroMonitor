@@ -277,11 +277,10 @@
     "urgent_alert": null
   },
   "alert": {
-    "active": true,
-    "type": "grid_on",
-    "event_time": "15:00",
-    "event_at": "2026-12-23T15:00",
+    "active": false,
+    "type": null,
+    "event_time": null,
     "minutes_before": 15,
-    "event_id": "on|2026-12-23T15:00"
+    "event_id": null
   }
 }
