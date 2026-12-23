@@ -290,11 +290,6 @@
         "cur": "19:30-21:00",
         "old": null,
         "changed": false
-      },
-      {
-        "cur": null,
-        "old": "01:00-02:00",
-        "changed": true
       }
     ],
     "today_updated": "06:32",
