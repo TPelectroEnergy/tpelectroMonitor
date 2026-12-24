@@ -283,10 +283,11 @@
     "urgent_alert": null
   },
   "alert": {
-    "active": false,
-    "type": null,
-    "event_time": null,
+    "active": true,
+    "type": "grid_off",
+    "event_time": "08:00",
+    "event_at": "2026-12-24T08:00",
     "minutes_before": 15,
-    "event_id": null
+    "event_id": "off|2026-12-24T08:00"
   }
 }
