@@ -279,17 +279,17 @@
       {
         "cur": "09:30-10:30",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "15:30-16:30",
         "old": null,
-        "changed": true
+        "changed": false
       },
       {
         "cur": "21:30-22:00",
         "old": null,
-        "changed": true
+        "changed": false
       }
     ],
     "today_updated": "16:03",
