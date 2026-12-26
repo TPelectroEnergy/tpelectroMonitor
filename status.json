@@ -251,25 +251,16 @@
     }
   },
   "schedule": {
-    "today_date": "2026-12-26",
-    "tomorrow_date": "2026-12-27",
+    "today_date": "2026-12-27",
+    "tomorrow_date": "2026-12-28",
     "today": [
-      "15:30-16:00"
-    ],
-    "tomorrow": [
       "10:30-11:30",
       "16:30-17:30",
       "22:30-23:00"
     ],
+    "tomorrow": [],
     "gav": "",
     "today_items": [
-      {
-        "cur": "15:30-16:00",
-        "old": null,
-        "changed": false
-      }
-    ],
-    "tomorrow_items": [
       {
         "cur": "10:30-11:30",
         "old": null,
@@ -286,8 +277,9 @@
         "changed": false
       }
     ],
-    "today_updated": "16:02",
-    "tomorrow_updated": "21:23",
+    "tomorrow_items": [],
+    "today_updated": "00:00",
+    "tomorrow_updated": "",
     "urgent_alert": null
   },
   "alert": {
