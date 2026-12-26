@@ -268,17 +268,7 @@
       {
         "cur": "21:30-22:00",
         "old": null,
-        "changed": true
-      },
-      {
-        "cur": null,
-        "old": "10:00-10:30",
-        "changed": true
-      },
-      {
-        "cur": null,
-        "old": "22:30-23:00",
-        "changed": true
+        "changed": false
       }
     ],
     "tomorrow_items": [],
