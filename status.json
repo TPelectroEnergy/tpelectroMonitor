@@ -263,8 +263,8 @@
     "today_items": [
       {
         "cur": "07:00-08:30",
-        "old": "06:30-08:30",
-        "changed": true
+        "old": null,
+        "changed": false
       },
       {
         "cur": "12:30-15:30",
