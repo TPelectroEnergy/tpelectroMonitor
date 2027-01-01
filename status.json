@@ -303,11 +303,10 @@
     "urgent_alert": null
   },
   "alert": {
-    "active": true,
-    "type": "grid_on",
-    "event_time": "22:00",
-    "event_at": "2027-01-01T22:00",
+    "active": false,
+    "type": null,
+    "event_time": null,
     "minutes_before": 15,
-    "event_id": "on|2027-01-01T22:00"
+    "event_id": null
   }
 }
