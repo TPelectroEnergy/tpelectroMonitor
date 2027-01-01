@@ -61,8 +61,8 @@
   },
   "network": {
     "known": true,
-    "online": false,
-    "updated_at": "2027-01-01T15:30:28+02:00",
+    "online": true,
+    "updated_at": "2027-01-01T16:34:12+02:00",
     "source": "TPMonitor Signal"
   },
   "alerts": [
@@ -269,11 +269,6 @@
         "cur": "21:30-24:00",
         "old": null,
         "changed": false
-      },
-      {
-        "cur": null,
-        "old": "18:00-19:00",
-        "changed": true
       }
     ],
     "tomorrow_items": [],
