@@ -255,7 +255,7 @@
     "tomorrow_date": "2027-01-03",
     "today": [
       "10:30-12:00",
-      "16:30-18:30",
+      "16:30-18:00",
       "22:30-24:00"
     ],
     "tomorrow": [],
@@ -267,9 +267,9 @@
         "changed": false
       },
       {
-        "cur": "16:30-18:30",
-        "old": null,
-        "changed": false
+        "cur": "16:30-18:00",
+        "old": "16:30-18:30",
+        "changed": true
       },
       {
         "cur": "22:30-24:00",
@@ -278,7 +278,7 @@
       }
     ],
     "tomorrow_items": [],
-    "today_updated": "10:30",
+    "today_updated": "15:34",
     "tomorrow_updated": "",
     "urgent_alert": null
   },
